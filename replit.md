@@ -25,3 +25,14 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Telegram Bot (`bot/`)
+
+Standalone Python Telegram bot for downloading Instagram content (stories, highlights, posts, reels). Not a workspace package; runs via the `Telegram Bot` workflow.
+
+- **Entry point**: `bot/main.py`
+- **Downloader**: `bot/downloader.py` (yt-dlp for posts/reels, instaloader for stories/highlights/profile)
+- **UI templates**: `bot/ui.py` (Arabic, inline keyboards, HTML formatted messages)
+- **Required secret**: `TELEGRAM_BOT_TOKEN`
+- **Optional secrets** (for stories/highlights): `INSTAGRAM_USERNAME`, `INSTAGRAM_PASSWORD`
+- **Run**: `cd bot && python main.py`
